@@ -1,0 +1,91 @@
+{
+  "name": "variable-colorizer-hsl",
+  "displayName": "Variable Colorizer (HSL Wheel)",
+  "description": "Assigns unique HSL colors to variables and shows a swatch next to each usage.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:variableColorizerHsl.refresh",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onLanguage:javascriptreact",
+    "onLanguage:typescriptreact",
+    "onLanguage:python"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "variableColorizerHsl.refresh",
+        "title": "Variable Colorizer: Refresh Colors"
+      },
+      {
+        "command": "variableColorizerHsl.toggle",
+        "title": "Variable Colorizer: Toggle"
+      }
+    ],
+    "configuration": {
+      "title": "Variable Colorizer (HSL)",
+      "properties": {
+        "variableColorizerHsl.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable variable colorizing."
+        },
+        "variableColorizerHsl.saturation": {
+          "type": "number",
+          "default": 75,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "HSL saturation for variable colors."
+        },
+        "variableColorizerHsl.lightness": {
+          "type": "number",
+          "default": 55,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "HSL lightness for variable colors."
+        },
+        "variableColorizerHsl.alpha": {
+          "type": "number",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Alpha for the swatch background."
+        },
+        "variableColorizerHsl.maxVariables": {
+          "type": "number",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 2000,
+          "description": "Max unique variables to colorize per document."
+        },
+        "variableColorizerHsl.maxOccurrencesPerVariable": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 50,
+          "maximum": 20000,
+          "description": "Safety cap on how many matches per variable are decorated."
+        },
+        "variableColorizerHsl.languages": {
+          "type": "array",
+          "default": ["javascript", "typescript", "javascriptreact", "typescriptreact", "python"],
+          "description": "Language IDs where the extension applies."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -w -p ."
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.3"
+  }
+}
